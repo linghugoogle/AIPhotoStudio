@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 照相馆</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=SF+Pro+Text:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">AI 照相馆</h1>
+            <button class="settings-btn" id="settingsBtn">设置 APIKey</button>
+        </header>
+
+        <!-- API Configuration Modal -->
+        <div class="modal" id="apiModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>API 配置</h3>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+
+                <div class="api-tabs">
+                    <button class="tab-btn active" data-api="gemini">Gemini</button>
+                    <button class="tab-btn" data-api="doubao">豆包</button>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="apiKey" placeholder="输入 API Key" class="input-field">
+                    <button id="saveApiKey" class="btn-save">保存</button>
+                </div>
+
+                <!-- API Tutorial -->
+                <div class="api-tutorial">
+                    <div class="tutorial-content" id="geminiTutorial">
+                        <p class="tutorial-hint">如何获取 Gemini API Key：访问 <a href="https://makersuite.google.com/" target="_blank">Google AI Studio</a> → 创建或选择项目 → 点击 "Get API Key" 获取密钥</p>
+                    </div>
+
+                    <div class="tutorial-content" id="doubaoTutorial" style="display: none;">
+                        <p class="tutorial-hint">如何获取豆包 API Key：访问 <a href="https://302.ai" target="_blank">302.AI</a> → 注册并登录账户 → 在控制台获取 API Key</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Photo Type & Reference Images Section -->
+            <div class="section">
+                <h2 class="section-title">照片类型</h2>
+                <div class="photo-types">
+                    <button class="photo-type-btn active" data-type="id">证件照</button>
+                    <button class="photo-type-btn" data-type="professional">职业照</button>
+                    <button class="photo-type-btn" data-type="artistic">艺术照</button>
+                </div>
+
+                <div class="reference-images" id="referenceImages">
+                    <div class="reference-item" data-ref="0">
+                        <div class="reference-placeholder">参考图1</div>
+                    </div>
+                    <div class="reference-item" data-ref="1">
+                        <div class="reference-placeholder">参考图2</div>
+                    </div>
+                    <div class="reference-item" data-ref="2">
+                        <div class="reference-placeholder">参考图3</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload & Custom Requirements Section -->
+            <div class="section">
+                <h2 class="section-title">上传照片</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-placeholder" id="uploadPlaceholder">
+                            <div class="reference-placeholder">拖拽图片到此处或点击上传</div>
+                        </div>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                    </div>
+                    <div class="uploaded-image" id="uploadedImage" style="display: none;">
+                        <img id="previewImage" alt="预览">
+                        <button class="remove-btn" id="removeImage">&times;</button>
+                    </div>
+                </div>
+
+                <div class="custom-requirements">
+                    <h3 class="sub-title">自定义要求（选填）</h3>
+                    <div class="custom-input">
+                        <textarea id="promptInput" placeholder="请输入您的自定义要求（可选）" class="prompt-textarea"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <div class="generate-section">
+                <button id="generateBtn" class="generate-button" disabled>生成按钮</button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="error-message" id="errorMessage" style="display: none;">
+                    <div class="error-content">
+                        <i class="error-icon">⚠️</i>
+                        <span class="error-text" id="errorText"></span>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <div class="loading" id="loadingIndicator">
+                        <div class="spinner"></div>
+                        <p>AI 正在生成中...</p>
+                    </div>
+                    <div class="result-content" id="resultImage" style="display: none;">
+                        <img id="generatedImage" alt="生成结果">
+                        <div class="result-actions">
+                            <button class="btn-action btn-download" id="downloadBtn">
+                                <i class="fas fa-download"></i>
+                                下载
+                            </button>
+                            <button class="btn-action btn-regenerate" id="regenerateBtn">
+                                <i class="fas fa-redo"></i>
+                                重新生成
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
